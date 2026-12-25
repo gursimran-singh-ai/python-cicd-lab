@@ -28,7 +28,7 @@ jobs:
       - name: Run pytest
         run: pytest -v
 
-docker-build:
+  docker-build:
     needs: test
     runs-on: ubuntu-latest
 
