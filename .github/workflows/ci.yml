@@ -60,3 +60,29 @@ jobs:
           SHORT_SHA="${GITHUB_SHA::7}"
           docker push "$IMAGE_BASE:latest"
           docker push "$IMAGE_BASE:$SHORT_SHA"
+
+  deploy-staging:
+    needs: docker-build-push
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: staging
+
+    steps:
+      - name: Simulate Staging Deploy
+        run: |
+          SHORT_SHA="${GITHUB_SHA::7}"
+          echo "Deploying ghcr.io/${{ github.repository }}:$SHORT_SHA to STAGING..."
+          echo "Staging deployment successful!"
+
+  deploy-production:
+    needs: deploy-staging
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Simulate Production Deploy
+        run: |
+          SHORT_SHA="${GITHUB_SHA::7}"
+          echo "Approved! Deploying ghcr.io/${{ github.repository }}:$SHORT_SHA to PRODUCTION..."
+          echo "Production deployment successful!"
