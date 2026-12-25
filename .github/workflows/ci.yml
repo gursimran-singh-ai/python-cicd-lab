@@ -3,6 +3,8 @@ name: Basic CI
 on:
   push:
     branches: [ main ]
+  pull_request:
+    branches: [ main ]
 
 jobs:
   test:
@@ -19,6 +21,9 @@ jobs:
 
       - name: Install dependencies
         run: pip install -r requirements.txt
+
+      - name: Lint with Ruff
+        run: ruff check .
 
       - name: Run pytest
         run: pytest -v
